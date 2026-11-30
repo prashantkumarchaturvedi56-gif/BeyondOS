@@ -1,0 +1,59 @@
+/* FINAL THEME INTEGRATION */
+
+:root[data-theme] .terminal-footer {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+:root[data-theme] .rich-output p {
+  color: var(--theme-text);
+}
+
+:root[data-theme] .rich-output a:hover {
+  color: var(--theme-accent);
+}
+
+:root[data-theme] .identity-avatar,
+:root[data-theme] .avatar,
+:root[data-theme] .project-category,
+:root[data-theme] .tech-badge,
+:root[data-theme] .skill-badge {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-light);
+}
+
+:root[data-theme] .terminal-input:focus-visible {
+  box-shadow: 0 1px 0 var(--theme-accent);
+}
+
+:root[data-theme] .sound-toggle:hover {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 10px var(--theme-glow);
+}
+
+.theme-controls {
+  flex-shrink: 0;
+}
+
+.theme-dot:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .theme-controls {
+    gap: 6px;
+  }
+
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  :root[data-theme] .terminal-footer {
+    gap: 10px;
+    justify-content: center;
+  }
+}

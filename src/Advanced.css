@@ -1,0 +1,872 @@
+
+/* ========================================
+   BEYOND OS — ADVANCED EFFECTS
+   PHASE 5.1: CINEMATIC BOOT
+======================================== */
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    #180c29 0%,
+    #08050f 60%,
+    #030205 100%
+  );
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* CRT SCANLINES */
+
+.boot-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(168, 85, 247, 0.035) 4px
+  );
+}
+
+/* BOOT CONTAINER */
+
+.boot-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  animation: boot-reveal 0.6s ease-out;
+}
+
+@keyframes boot-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bios-label {
+  text-align: center;
+  color: #a855f7;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.boot-logo {
+  text-align: center;
+  font-size: clamp(32px, 8vw, 65px);
+  letter-spacing: 7px;
+  font-weight: 900;
+  color: #d8b4fe;
+  text-shadow:
+    0 0 10px #a855f7,
+    0 0 30px #9333ea,
+    0 0 60px #7e22ce;
+}
+
+.boot-subtitle {
+  text-align: center;
+  color: #c084fc;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 15px;
+}
+
+.boot-divider {
+  height: 1px;
+  margin: 30px 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a855f7,
+    transparent
+  );
+}
+
+/* SYSTEM LOGS */
+
+.boot-log {
+  min-height: 245px;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+.boot-log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: #c4b5fd;
+  animation: log-reveal 0.2s ease-out;
+}
+
+.boot-ok {
+  color: #4ade80;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+@keyframes log-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.boot-pending {
+  color: #a855f7;
+}
+
+.boot-blink {
+  animation: boot-blinking 0.7s infinite;
+}
+
+@keyframes boot-blinking {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* PROGRESS BAR */
+
+.boot-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c084fc;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.boot-progress-track {
+  height: 9px;
+  background: #241337;
+  border: 1px solid #6b21a8;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #7e22ce,
+    #a855f7,
+    #d8b4fe
+  );
+  box-shadow: 0 0 15px #a855f7;
+  transition: width 0.3s ease;
+}
+
+.boot-status {
+  text-align: center;
+  font-size: 10px;
+  color: #9a8aaf;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+/* ACCESS GRANTED */
+
+.access-granted {
+  text-align: center;
+  color: #4ade80;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-top: 25px;
+  text-shadow: 0 0 20px #22c55e;
+  animation: access-reveal 0.4s ease-out;
+}
+
+@keyframes access-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* SKIP BUTTON */
+
+.skip-boot {
+  display: block;
+  margin: 30px auto 0;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid #6b21a8;
+  border-radius: 5px;
+  color: #c084fc;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.skip-boot:hover {
+  background: #7e22ce;
+  color: white;
+  box-shadow: 0 0 15px #9333ea;
+}
+
+.skip-boot:focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: 4px;
+}
+
+.boot-copyright {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #8b7a9e;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* PORTFOLIO ENTRANCE */
+
+.portfolio-enter {
+  animation: portfolio-reveal 0.8s ease-out;
+}
+
+@keyframes portfolio-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .boot-screen {
+    padding: 15px;
+  }
+
+  .boot-container {
+    padding: 15px;
+  }
+
+  .boot-logo {
+    letter-spacing: 3px;
+  }
+
+  .bios-label,
+  .boot-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .boot-log {
+    font-size: 11px;
+    min-height: 220px;
+  }
+
+  .boot-progress-info {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .access-granted {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .boot-copyright {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-container,
+  .boot-log-line,
+  .boot-blink,
+  .access-granted,
+  .portfolio-enter {
+    animation: none;
+  }
+
+  .boot-progress-fill,
+  .skip-boot {
+    transition: none;
+  }
+}
+
+/* ========================================
+   PHASE 5.2 — SECRET HACKER EFFECTS
+======================================== */
+
+.hack-container {
+  padding: 22px;
+  margin: 15px 0;
+  background: #030b06;
+  border: 1px solid #22c55e;
+  border-radius: 8px;
+  box-shadow: 0 0 20px
+    rgba(34, 197, 94, 0.15);
+}
+
+.hack-heading {
+  color: #4ade80;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px #16a34a;
+}
+
+.hack-warning {
+  color: #eab308;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hack-log {
+  color: #86efac;
+  font-size: 12px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.hack-log p {
+  margin: 5px 0;
+}
+
+.hack-log span {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.hack-processing {
+  color: #4ade80;
+  animation: hack-pulse 1s infinite;
+}
+
+@keyframes hack-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.hack-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #4ade80;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.hack-progress {
+  height: 8px;
+  background: #052e16;
+  border: 1px solid #166534;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hack-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #15803d,
+    #4ade80
+  );
+  transition: width 0.4s ease;
+  box-shadow: 0 0 15px #22c55e;
+}
+
+.hack-success {
+  text-align: center;
+  padding: 20px 10px;
+  margin-top: 20px;
+  border: 1px solid #166534;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.hack-success h2 {
+  color: #4ade80;
+  font-size: 24px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #22c55e;
+  margin-bottom: 12px;
+}
+
+.hack-success p {
+  color: #86efac;
+  font-size: 12px;
+}
+
+/* GLITCH HEADING */
+
+.hero h1 {
+  animation: beyond-glitch 8s infinite;
+}
+
+@keyframes beyond-glitch {
+  0%, 92%, 100% {
+    transform: translate(0);
+  }
+
+  93% {
+    transform: translate(-2px, 1px);
+    text-shadow:
+      3px 0 #ec4899,
+      -3px 0 #22d3ee;
+  }
+
+  95% {
+    transform: translate(2px, -1px);
+  }
+
+  97% {
+    transform: translate(-1px, 1px);
+  }
+
+  98% {
+    transform: translate(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hack-container {
+    padding: 15px;
+  }
+
+  .hack-heading {
+    font-size: 12px;
+  }
+
+  .hack-log {
+    font-size: 10px;
+  }
+
+  .hack-success h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .hack-processing {
+    animation: none;
+  }
+
+  .hack-progress-fill {
+    transition: none;
+  }
+}
+
+/* ========================================
+   PHASE 5.3 — ACHIEVEMENT SYSTEM
+======================================== */
+
+.achievement-vault {
+  padding: 20px;
+  margin: 15px 0;
+  background: linear-gradient(
+    145deg,
+    #1c102d,
+    #10091c
+  );
+  border: 1px solid #7e22ce;
+  border-radius: 10px;
+}
+
+.vault-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.vault-heading h2 {
+  color: #d8b4fe;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.vault-heading span {
+  color: #4ade80;
+  font-size: 11px;
+}
+
+.vault-description {
+  color: #b9a3d1;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.vault-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c084fc;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.vault-progress-track {
+  height: 9px;
+  background: #241337;
+  border: 1px solid #6b21a8;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.vault-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #7e22ce,
+    #a855f7,
+    #d8b4fe
+  );
+  box-shadow: 0 0 15px #a855f7;
+  transition: width 0.5s ease;
+}
+
+/* ACHIEVEMENT CARDS */
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+  gap: 12px;
+}
+
+.achievement-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 8px;
+  min-width: 0;
+  transition: 0.25s ease;
+}
+
+.achievement-unlocked {
+  background: rgba(126, 34, 206, 0.15);
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 12px
+    rgba(168, 85, 247, 0.15);
+}
+
+.achievement-locked {
+  background: #10091c;
+  border: 1px solid #382052;
+  opacity: 0.65;
+}
+
+.achievement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: #241337;
+  border: 1px solid #6b21a8;
+  border-radius: 8px;
+  font-size: 23px;
+}
+
+.achievement-details {
+  min-width: 0;
+}
+
+.achievement-details h3 {
+  color: #d8b4fe;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.achievement-details p {
+  color: #b9a3d1;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.achievement-status {
+  display: block;
+  margin-top: 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.achievement-unlocked .achievement-status {
+  color: #4ade80;
+}
+
+.achievement-locked .achievement-status {
+  color: #9a8aaf;
+}
+
+/* MASTER ACHIEVEMENT */
+
+.master-message {
+  margin-top: 25px;
+  padding: 25px 15px;
+  text-align: center;
+  background: rgba(234, 179, 8, 0.05);
+  border: 1px solid #eab308;
+  border-radius: 8px;
+}
+
+.master-message h2 {
+  color: #facc15;
+  font-size: 24px;
+  text-shadow: 0 0 20px #ca8a04;
+  margin-bottom: 12px;
+}
+
+.master-message p {
+  color: #fde68a;
+  font-size: 12px;
+}
+
+/* ACHIEVEMENT NOTIFICATION */
+
+.achievement-toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 350px;
+  max-width: calc(100vw - 30px);
+  padding: 18px;
+  background: #170d24;
+  border: 1px solid #a855f7;
+  border-radius: 10px;
+  box-shadow:
+    0 0 30px rgba(168, 85, 247, 0.4),
+    0 8px 25px rgba(0, 0, 0, 0.5);
+  animation: achievement-enter 0.4s ease-out;
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  background: #241337;
+  border: 1px solid #a855f7;
+  border-radius: 8px;
+  font-size: 30px;
+}
+
+.toast-details span {
+  color: #4ade80;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.toast-details h3 {
+  color: #d8b4fe;
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+.toast-details p {
+  color: #b9a3d1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@keyframes achievement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-vault {
+    padding: 15px;
+  }
+
+  .vault-heading h2 {
+    font-size: 14px;
+  }
+
+  .achievement-toast {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .master-message h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-toast {
+    animation: none;
+  }
+
+  .achievement-card,
+  .vault-progress-fill {
+    transition: none;
+  }
+}
+
+/* ========================================
+   PHASE 5.4 — INTERACTIVE SOUND ENGINE
+======================================== */
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #170d24;
+  border: 1px solid #6b21a8;
+  border-radius: 5px;
+  color: #9a8aaf;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.sound-toggle:hover {
+  color: #d8b4fe;
+  border-color: #a855f7;
+  box-shadow: 0 0 10px
+    rgba(168, 85, 247, 0.3);
+}
+
+.sound-toggle.sound-active {
+  color: #4ade80;
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: 3px;
+}
+
+.sound-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.sound-indicator span {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.sound-active .sound-indicator span {
+  animation: sound-wave 0.8s infinite
+    ease-in-out alternate;
+}
+
+.sound-active .sound-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.sound-active .sound-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.sound-active .sound-indicator span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes sound-wave {
+  from {
+    height: 4px;
+  }
+
+  to {
+    height: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sound-toggle {
+    font-size: 8px;
+    padding: 4px 6px;
+    letter-spacing: 0;
+  }
+
+  .terminal-footer {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-active .sound-indicator span {
+    animation: none;
+  }
+
+  .sound-toggle {
+    transition: none;
+  }
+}
